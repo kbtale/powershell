@@ -8,6 +8,10 @@ const phase = ref(0)
 let intervalId = null
 
 onMounted(() => {
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    phase.value = 2
+    return
+  }
   intervalId = setInterval(() => {
     phase.value = (phase.value + 1) % 6
   }, PHASE_DURATION)

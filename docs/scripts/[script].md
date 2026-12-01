@@ -1,6 +1,11 @@
-<Playground 
+<Playground
+  :id="$params.id"
   :title="$params.title"
+  :category="$params.category"
   :description="$params.description"
   :code="$params.code"
   :params="$params.params"
+  :requirements="$params.requirements"
+  :safety="$params.safety"
+  :relative-path="$params.relativePath"
 />

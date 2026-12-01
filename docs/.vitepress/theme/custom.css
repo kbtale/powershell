@@ -1,10 +1,13 @@
-/**
- * VitePress Custom Theme Overrides
- */
+@layer ui-sdk;
 
 :root {
   --vp-layout-max-width: 100%;
   --vp-sidebar-width: 220px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
 }
 
 .VPDoc .container {
@@ -31,17 +34,14 @@
   border-radius: 8px;
 }
 
-/* Make search modal wider */
 .DocSearch-Modal {
   max-width: 720px;
 }
 
-/* Sidebar width control */
 .VPSidebar {
   width: var(--vp-sidebar-width);
 }
 
-/* Remove empty space between sidebar groups */
 .VPSidebarItem .items {
   padding-bottom: 0;
 }
@@ -61,12 +61,10 @@
   overflow: hidden;
 }
 
-/* Layout grid override: content takes more space */
 .VPContent .container {
   grid-template-columns: 220px 1fr;
 }
 
-/* Single page mode */
 .VPDoc.has-sidebar .container {
   grid-template-columns: 220px 1fr;
 }

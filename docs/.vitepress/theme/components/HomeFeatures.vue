@@ -1,62 +1,19 @@
 <script setup>
 import { computed } from 'vue'
+import categoriesData from '../../../../data/categories.json'
 
-import manifest from '../../../../src/data/manifest.json'
+const scriptCount = categoriesData.totalScripts
+const categoryCount = computed(() => categoriesData.categories.length)
 
-const categoryMeta = {
-  ActiveDirectory:    { desc: 'Manage users, groups, and computers in Active Directory' },
-  Apps:               { desc: 'Install, configure, and manage applications' },
-  Azure:              { desc: 'Automate Azure cloud resources and services' },
-  Citrix:             { desc: 'Control Citrix Virtual Apps and Desktops' },
-  DBSystems:          { desc: 'Query and manage databases and SQL Server' },
-  Development:        { desc: 'Dev tools, builds, CI/CD, and project scaffolding' },
-  Exchange:           { desc: 'Manage Exchange mailboxes, queues, and mail flow' },
-  FileManagement:     { desc: 'Work with files, folders, and storage' },
-  Fun:                { desc: 'Easter eggs, jokes, and playful scripts' },
-  'Hyper-V':          { desc: 'Create and manage Hyper-V virtual machines' },
-  Media:              { desc: 'Process images, audio, video, and documents' },
-  MgmtGraph:          { desc: 'Interact with Microsoft Graph and Intune' },
-  Navigation:         { desc: 'Browse and explore system paths and resources' },
-  Network:            { desc: 'Configure networks, DNS, firewalls, and TCP/IP' },
-  O365:               { desc: 'Automate Office 365 and Microsoft 365' },
-  Reporting:           { desc: 'Generate reports and system documentation' },
-  SecretManagement:   { desc: 'Store and retrieve secrets with vault providers' },
-  Security:           { desc: 'Audit permissions, certificates, and compliance' },
-  System:             { desc: 'Monitor and configure the operating system' },
-  TextArt:            { desc: 'ASCII art, text transforms, and formatting' },
-  UserManagement:     { desc: 'Create, modify, and manage local and domain users' },
-  Utilities:          { desc: 'Handy helpers, wrappers, and general utilities' },
-  VMware:             { desc: 'Manage VMware vSphere and ESXi hosts' },
-  Windows:            { desc: 'Control Windows features, updates, and settings' },
-  WinPrintManagement: { desc: 'Set up and manage printers and print queues' }
-}
-
-const scriptCount = manifest.length
-
-const categoryCount = computed(() => {
-  const counts = {}
-  for (const cmd of manifest) {
-    counts[cmd.category] = (counts[cmd.category] || 0) + 1
-  }
-  return Object.keys(counts).length
-})
-
-const categories = computed(() => {
-  const counts = {}
-  const firstIds = {}
-  for (const cmd of manifest) {
-    counts[cmd.category] = (counts[cmd.category] || 0) + 1
-    if (!firstIds[cmd.category]) firstIds[cmd.category] = cmd.id
-  }
-  return Object.keys(counts)
-    .sort((a, b) => counts[b] - counts[a])
-    .map(cat => ({
-      name: cat,
-      count: counts[cat],
-      desc: categoryMeta[cat]?.desc || 'PowerShell scripts',
-      link: `/scripts/${firstIds[cat]}`
-    }))
-})
+const categories = computed(() =>
+  categoriesData.categories.map((cat) => ({
+    name: cat.name,
+    label: cat.label,
+    count: cat.count,
+    desc: cat.desc,
+    link: `/scripts/${cat.firstId}`,
+  }))
+)
 </script>
 
 <template>

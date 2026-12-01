@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "PowerShell Docs"
   text: "Find. Tweak. Copy."
-  tagline: "An interactive directory of 2,260+ PowerShell scripts across 25 categories."
+  tagline: "An interactive directory and read-only MCP server for 2,530+ PowerShell scripts across 27 categories."
   image:
     src: /ps-transparent.png
     alt: PowerShell
@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: Browse Scripts
       link: /scripts/Add-ComputerToGroup
+    - theme: alt
+      text: MCP Server
+      link: /mcp
 ---
 
 <HomeDemo />
