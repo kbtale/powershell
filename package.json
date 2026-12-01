@@ -1,28 +1,31 @@
 {
-  "name": "powershell",
+  "name": "powershell-docs",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "bin": {
+    "powershell-docs-mcp": "./mcp/server.js"
+  },
   "scripts": {
     "generate-manifest": "node scripts/parse-commands.js",
     "predev": "npm run generate-manifest",
     "prebuild": "npm run generate-manifest",
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "test": "vitest run",
+    "mcp": "node mcp/server.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@ui-sdk/core": "latest",
+    "@ui-sdk/vue": "latest",
     "@vercel/analytics": "^2.0.1",
-    "vue": "^3.4.15",
-    "vue-i18n": "^9.9.1",
-    "vue-router": "^4.2.5"
+    "vue": "^3.5.13",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.3",
-    "autoprefixer": "^10.4.17",
-    "postcss": "^8.4.35",
-    "tailwindcss": "^3.4.1",
-    "vite": "^5.1.0",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "vitest": "^3.1.1"
   }
 }
